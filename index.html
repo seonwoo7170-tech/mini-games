@@ -46,6 +46,21 @@ h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.02em}
 .screen.active{display:block}
 .wrap{max-width:1140px;margin:0 auto;padding:clamp(14px,2.4vw,28px) clamp(12px,2.4vw,24px) 42px}
 
+/* hub navigation (shared by /, /en/, /guide/, /team/) */
+.hubnav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;
+  padding:8px 10px 8px 12px;background:rgba(255,255,255,.92);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(20,60,120,.10);
+  font-size:12.5px;font-weight:800;
+}
+.hubnav .brand{color:#0e2b4d;text-decoration:none;font-size:13px;font-weight:900;margin-right:auto;white-space:nowrap}
+.hubnav .brand b{color:var(--red)}
+.hubnav-links{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.hubnav-links a{color:var(--ink2);text-decoration:none;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.hubnav-links a:hover{background:#eef7ff;border-color:#cfe7fb}
+.hubnav-links a[aria-current="page"]{background:#12315a;color:#fff;border-color:#12315a}
+@media (max-width:620px){.hubnav{border-radius:12px;padding:7px 8px;font-size:12px;gap:5px 8px}}
+
 /* ---------- input ---------- */
 .hero{margin:2px 0 16px;position:relative}
 .kicker{margin:0 0 6px;color:#fff;font-weight:900;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
@@ -386,6 +401,16 @@ h3{font-size:14px;color:#12315a;margin-bottom:10px;font-weight:900}
   <!-- ============ 입력 ============ -->
   <section id="screen-input" class="screen active">
     <div class="wrap">
+      <nav class="hubnav" aria-label="사이트">
+        <a class="brand" href="/">🎠 <b>5분</b> · 3D 동물 레이스</a>
+        <div class="hubnav-links">
+          <a href="/" aria-current="page">홈</a>
+          <a href="/en/">English</a>
+          <a href="/guide/">공정성 안내</a>
+          <a href="/team/">팀</a>
+        </div>
+      </nav>
+
       <header class="hero">
         <p class="kicker">v1-HQ · 판정 주체 추적 카메라 · 결승 리플레이</p>
         <h1>3D <span>포토피니시</span> 그랑프리</h1>
