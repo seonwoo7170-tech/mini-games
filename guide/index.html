@@ -118,11 +118,19 @@ tbody tr:nth-child(even) td{background:#fbfdff}
 .faq summary::marker{color:var(--red)}
 .faq p{margin:8px 0 0;font-size:13px}
 
-.ad-slot{display:flex;align-items:center;justify-content:center;width:100%;min-height:250px;
-  margin:16px 0 0;background:rgba(255,255,255,.55);border:1px dashed rgba(40,80,130,.22);
-  border-radius:14px;color:#8aa2be;font-size:10.5px;font-weight:900;letter-spacing:.18em;
-  text-transform:uppercase;text-align:center;overflow:hidden}
-.ad-slot[data-ad="bottom"]{min-height:250px;margin-top:18px}
+.ad-slot{display:block;width:100%;min-height:250px;
+  margin:20px 0;background:transparent;border:0;text-align:center}
+.ad-slot .ad-slot-label{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;
+  color:#27527f;text-align:center}
+.ad-slot ins.adsbygoogle{display:block !important;min-height:90px}
+.ad-slot[data-ad="bottom"]{min-height:250px;margin-top:24px}
+
+/* ---------- 쿠팡 파트너스 다이나믹 배너: 넓은 데스크톱 우측 사이드 레일 ---------- */
+.coupang-rail{display:none;position:fixed;top:50%;right:16px;transform:translateY(-50%);width:160px;z-index:40}
+.coupang-rail-slot{width:160px;min-height:600px}
+.coupang-rail-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:#12315a;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:1280px){.coupang-rail{display:block}}
+.coupang-rail.coupang-rail-off{display:none !important}
 
 .ops{display:grid;gap:8px;margin-top:10px}
 .ops div{background:#f4f9ff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700}
@@ -209,6 +217,13 @@ tbody tr:nth-child(even) td{background:#fbfdff}
     </ol>
     <p class="note">급할 때는 [결과 보기]로 결승 후 연출과 리플레이를 건너뛰고 바로 결과 화면으로 갈 수 있습니다.</p>
   </section>
+
+  <!-- 광고: 사용법·가이드 중간 (2와 3 사이) -->
+  <div class="ad-slot ad-slot-wrap" id="ad-guide-early" data-ad="early">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- ============================================================ 3 -->
   <section class="card" id="s3">
@@ -331,7 +346,11 @@ tbody tr:nth-child(even) td{background:#fbfdff}
   </section>
 
   <!-- mid-body ad slot -->
-  <div class="ad-slot" id="ad-guide-mid" data-ad="mid" aria-hidden="true">Advertisement</div>
+  <div class="ad-slot ad-slot-wrap" id="ad-guide-mid" data-ad="mid">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- ============================================================ 7 -->
   <section class="card" id="s7">
@@ -433,7 +452,11 @@ tbody tr:nth-child(even) td{background:#fbfdff}
   </section>
 
   <!-- bottom ad slot -->
-  <div class="ad-slot" id="ad-guide-bottom" data-ad="bottom" aria-hidden="true">Advertisement</div>
+  <div class="ad-slot ad-slot-wrap" id="ad-guide-bottom" data-ad="bottom">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <div class="related">
     <a href="/">한국어 홈</a>
@@ -443,5 +466,38 @@ tbody tr:nth-child(even) td{background:#fbfdff}
   </div>
   <p class="foot">3D 동물 레이스 · v1-HQ — 5분이 만드는 작은 브라우저 장난감. 회원가입 없이, 서버 저장 없이.</p>
 </div>
+
+<!-- 쿠팡 파트너스 다이나믹 배너(5minutes-사이드바): 1280px 이상 데스크톱 여백에만 표시 -->
+<aside class="coupang-rail" id="coupang-rail" aria-label="쿠팡 파트너스 배너">
+  <div class="coupang-rail-slot" id="coupang-rail-slot"></div>
+  <p class="coupang-rail-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>
+<script>
+(function () {
+  var rail = document.getElementById("coupang-rail");
+  if (!rail) return;
+  var slot = document.getElementById("coupang-rail-slot");
+  var mq = window.matchMedia("(min-width: 1280px)");
+  var loaded = false;
+  function load() {
+    if (loaded || !mq.matches) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "https://ads-partners.coupang.com/g.js";
+    s.async = true;
+    s.onload = function () {
+      if (!window.PartnersCoupang) return;
+      try {
+        new window.PartnersCoupang.G({"id":1069596,"template":"carousel","trackingCode":"AF2101662","width":"160","height":"600","tsource":"","container":"#coupang-rail-slot"});
+      } catch (e) {}
+    };
+    slot.appendChild(s);
+  }
+  if (mq.matches) load();
+  if (mq.addEventListener) mq.addEventListener("change", load);
+  else if (mq.addListener) mq.addListener(load);
+})();
+</script>
+
 </body>
 </html>

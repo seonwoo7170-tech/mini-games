@@ -408,6 +408,19 @@ h3{font-size:14px;color:#12315a;margin-bottom:10px;font-weight:900}
   .cast{bottom:auto;top:48px}
   .finale-note{bottom:6px}
 }
+
+/* ---------- manual AdSense slots + 쿠팡 파트너스 사이드 레일 ---------- */
+.ad-slot{display:block;width:100%;min-height:100px;margin:20px 0;padding:0;box-sizing:border-box;background:transparent;border:0;text-align:center}
+.ad-slot .ad-slot-label{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#12315a;text-align:center}
+.ad-slot ins.adsbygoogle{display:block !important;min-height:90px}
+#ad-result{min-height:120px;margin-top:32px}
+
+/* ---------- 쿠팡 파트너스 다이나믹 배너: 넓은 데스크톱 우측 사이드 레일 ---------- */
+.coupang-rail{display:none;position:fixed;top:50%;right:16px;transform:translateY(-50%);width:160px;z-index:40}
+.coupang-rail-slot{width:160px;min-height:600px}
+.coupang-rail-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:#12315a;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:1520px){.coupang-rail{display:block}}
+.coupang-rail.coupang-rail-off{display:none !important}
 </style>
   <link rel="canonical" href="https://play.5minutes-info.com/" />
 </head>
@@ -438,6 +451,13 @@ h3{font-size:14px;color:#12315a;margin-bottom:10px;font-weight:900}
           <span class="badge">✨ 부스터·컨페티 이펙트</span>
         </div>
       </header>
+
+      <!-- 광고: 헤더 아래 · 조작부 위 -->
+      <div class="ad-slot ad-slot-wrap" id="ad-top" data-ad="top">
+        <span class="ad-slot-label">광고</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
 
       <div class="grid">
         <section class="card span2">
@@ -618,6 +638,12 @@ h3{font-size:14px;color:#12315a;margin-bottom:10px;font-weight:900}
         <button id="again-btn" class="ghost" type="button">같은 명단 재경주</button>
         <button id="verify-open2" class="ghost" type="button">검증 입력</button>
         <button id="back-btn" class="ghost" type="button">입력으로</button>
+      </div>
+
+      <!-- 광고: 결과 영역 아래 (결과 화면이 열릴 때 로드) -->
+      <div class="ad-slot ad-slot-wrap" id="ad-result" data-ad="result">
+        <span class="ad-slot-label">광고</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
       </div>
     </div>
   </section>
@@ -5656,5 +5682,71 @@ h3{font-size:14px;color:#12315a;margin-bottom:10px;font-weight:900}
 })(window);
 
 </script>
+
+<script>
+(function () {
+  var slot = document.getElementById("ad-result");
+  if (!slot) return;
+  var ins = slot.querySelector("ins.adsbygoogle");
+  if (!ins) return;
+  var pushed = false;
+  function push() {
+    if (pushed) return;
+    pushed = true;
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { io.disconnect(); push(); break; }
+      }
+    }, { rootMargin: "200px" });
+    io.observe(ins);
+  } else {
+    push();
+  }
+})();
+</script>
+
+<!-- 쿠팡 파트너스 다이나믹 배너(5minutes-사이드바): 1520px 이상 데스크톱 여백에만 표시 -->
+<aside class="coupang-rail" id="coupang-rail" aria-label="쿠팡 파트너스 배너">
+  <div class="coupang-rail-slot" id="coupang-rail-slot"></div>
+  <p class="coupang-rail-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>
+<script>
+(function () {
+  var rail = document.getElementById("coupang-rail");
+  if (!rail) return;
+  var slot = document.getElementById("coupang-rail-slot");
+  var mq = window.matchMedia("(min-width: 1520px)");
+  var loaded = false;
+  function load() {
+    if (loaded || !mq.matches) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "https://ads-partners.coupang.com/g.js";
+    s.async = true;
+    s.onload = function () {
+      if (!window.PartnersCoupang) return;
+      try {
+        new window.PartnersCoupang.G({"id":1069596,"template":"carousel","trackingCode":"AF2101662","width":"160","height":"600","tsource":"","container":"#coupang-rail-slot"});
+      } catch (e) {}
+    };
+    slot.appendChild(s);
+  }
+  if (mq.matches) load();
+  if (mq.addEventListener) mq.addEventListener("change", load);
+  else if (mq.addListener) mq.addListener(load);
+  var race = document.getElementById("screen-race");
+  if (race && window.MutationObserver) {
+    var sync = function () {
+      rail.classList.toggle("coupang-rail-off", race.classList.contains("active"));
+    };
+    new MutationObserver(sync).observe(race, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  }
+})();
+</script>
+
 </body>
 </html>

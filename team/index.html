@@ -248,13 +248,21 @@ tbody tr:nth-child(even) td{background:#fbfdff}
 .ops b{display:inline-block;min-width:88px;color:#12315a}
 .ph{color:var(--muted)}
 
-.ad-slot{display:flex;align-items:center;justify-content:center;width:100%;
-  margin:16px 0 0;background:rgba(255,255,255,.55);border:1px dashed rgba(40,80,130,.22);
-  border-radius:14px;color:#8aa2be;font-size:10.5px;font-weight:900;letter-spacing:.18em;
-  text-transform:uppercase;text-align:center;overflow:hidden}
+.ad-slot{display:block;width:100%;
+  margin:20px 0;background:transparent;border:0;text-align:center}
+.ad-slot .ad-slot-label{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;
+  color:#27527f;text-align:center}
+.ad-slot ins.adsbygoogle{display:block !important;min-height:90px}
 #ad-top{min-height:100px}
-#ad-result{min-height:120px}
+#ad-result{min-height:120px;margin-top:28px}
 #ad-mid{min-height:250px}
+
+/* ---------- 쿠팡 파트너스 다이나믹 배너: 넓은 데스크톱 우측 사이드 레일 ---------- */
+.coupang-rail{display:none;position:fixed;top:50%;right:16px;transform:translateY(-50%);width:160px;z-index:40}
+.coupang-rail-slot{width:160px;min-height:600px}
+.coupang-rail-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:#12315a;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:1360px){.coupang-rail{display:block}}
+.coupang-rail.coupang-rail-off{display:none !important}
 
 .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .related a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;
@@ -301,7 +309,11 @@ tbody tr:nth-child(even) td{background:#fbfdff}
   </header>
 
   <!-- 광고 자리 ①: 헤더 아래 · 조작부 위 (빈 컨테이너, 높이 예약) -->
-  <div class="ad-slot" id="ad-top" data-ad="top" aria-hidden="true">Advertisement</div>
+  <div class="ad-slot ad-slot-wrap" id="ad-top" data-ad="top">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <section class="card" id="roster-card">
     <div class="card-head">
@@ -385,7 +397,10 @@ tbody tr:nth-child(even) td{background:#fbfdff}
     </section>
 
     <!-- 광고 자리 ②: 결과 영역 아래 (빈 컨테이너, 높이 예약) -->
-    <div class="ad-slot" id="ad-result" data-ad="result" aria-hidden="true">Advertisement</div>
+    <div class="ad-slot ad-slot-wrap" id="ad-result" data-ad="result">
+      <span class="ad-slot-label">광고</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
   </div>
 
   <section class="card" id="verify-card">
@@ -450,7 +465,11 @@ tbody tr:nth-child(even) td{background:#fbfdff}
   </section>
 
   <!-- 광고 자리 ③: 설명 본문 중간 (빈 컨테이너, 높이 예약) -->
-  <div class="ad-slot" id="ad-mid" data-ad="mid" aria-hidden="true">Advertisement</div>
+  <div class="ad-slot ad-slot-wrap" id="ad-mid" data-ad="mid">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- ============================================================ 3 -->
   <section class="card" id="s3" data-i18n-block="s3">
@@ -1985,5 +2004,63 @@ window.TeamCore = (function () {
 })();
 
 </script>
+
+<script>
+(function () {
+  var slot = document.getElementById("ad-result");
+  if (!slot) return;
+  var ins = slot.querySelector("ins.adsbygoogle");
+  if (!ins) return;
+  var pushed = false;
+  function push() {
+    if (pushed) return;
+    pushed = true;
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { io.disconnect(); push(); break; }
+      }
+    }, { rootMargin: "200px" });
+    io.observe(ins);
+  } else {
+    push();
+  }
+})();
+</script>
+
+<!-- 쿠팡 파트너스 다이나믹 배너(5minutes-사이드바): 1360px 이상 데스크톱 여백에만 표시 -->
+<aside class="coupang-rail" id="coupang-rail" aria-label="쿠팡 파트너스 배너">
+  <div class="coupang-rail-slot" id="coupang-rail-slot"></div>
+  <p class="coupang-rail-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>
+<script>
+(function () {
+  var rail = document.getElementById("coupang-rail");
+  if (!rail) return;
+  var slot = document.getElementById("coupang-rail-slot");
+  var mq = window.matchMedia("(min-width: 1360px)");
+  var loaded = false;
+  function load() {
+    if (loaded || !mq.matches) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "https://ads-partners.coupang.com/g.js";
+    s.async = true;
+    s.onload = function () {
+      if (!window.PartnersCoupang) return;
+      try {
+        new window.PartnersCoupang.G({"id":1069596,"template":"carousel","trackingCode":"AF2101662","width":"160","height":"600","tsource":"","container":"#coupang-rail-slot"});
+      } catch (e) {}
+    };
+    slot.appendChild(s);
+  }
+  if (mq.matches) load();
+  if (mq.addEventListener) mq.addEventListener("change", load);
+  else if (mq.addListener) mq.addListener(load);
+})();
+</script>
+
 </body>
 </html>
